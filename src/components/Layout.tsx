@@ -1,10 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  const [year, setYear] = useState<number>();
+  useEffect(() => setYear(new Date().getFullYear()), []);
 
   const navItems = [
     { href: "/blog", label: "Blog" },
@@ -107,7 +110,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <footer className="bg-gray-900/95 backdrop-blur-sm border-t border-gray-800">
         <div className="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
           <p className="text-center text-gray-400 text-sm">
-            © {new Date().getFullYear()} Will Chan Climbing Coach. All rights
+            © {year} Will Chan Climbing Coach. All rights
             reserved.
           </p>
         </div>
