@@ -39,6 +39,7 @@ export default function SessionForm({
         className="input-field mb-4"
       />
       <select
+        aria-label="Climb status"
         value={form.status}
         onChange={(e) =>
           setForm({ ...form, status: e.target.value as "in progress" | "sent" })

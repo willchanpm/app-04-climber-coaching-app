@@ -40,6 +40,10 @@ export default function BookingPage() {
       </h1>
 
       <div className="bg-gray-800 rounded-lg shadow-xl p-6 mb-8">
+        <p className="mb-6">
+          Demo booking · Use fictional details. This request stays in your
+          browser.
+        </p>
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             <div>
@@ -150,7 +154,7 @@ export default function BookingPage() {
                 Submitting...
               </span>
             ) : (
-              "Submit Request"
+              "Save request"
             )}
           </button>
         </form>
@@ -165,7 +169,7 @@ export default function BookingPage() {
               clipRule="evenodd"
             />
           </svg>
-          Your request has been submitted successfully!
+          Request saved on this device. No message was sent.
         </div>
       )}
 

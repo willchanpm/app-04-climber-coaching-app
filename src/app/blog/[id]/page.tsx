@@ -5,22 +5,23 @@ import { BlogPost } from "@/types";
 import { getBlogPosts } from "@/lib/storage";
 import { format } from "date-fns";
 import ReactMarkdown from "react-markdown";
-import { notFound } from "next/navigation";
+import { notFound, useParams } from "next/navigation";
 
-export default function BlogPostPage({ params }: { params: { id: string } }) {
+export default function BlogPostPage() {
+  const params = useParams<{ id: string }>();
   const [post, setPost] = useState<BlogPost | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     const fetchPost = () => {
       const posts = getBlogPosts();
-      const foundPost = posts.find((p) => p.id === params.id);
+      const foundPost = posts.find((p) => p.id === params?.id);
       setPost(foundPost || null);
       setIsLoading(false);
     };
 
     fetchPost();
-  }, [params.id]);
+  }, [params?.id]);
 
   if (isLoading) {
     return (

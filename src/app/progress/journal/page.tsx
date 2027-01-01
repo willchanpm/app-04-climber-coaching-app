@@ -70,6 +70,7 @@ export default function JournalPage() {
           rows={3}
         />
         <select
+          aria-label="Climb status"
           value={form.status}
           onChange={(e) => setForm({ ...form, status: e.target.value })}
           className="input-field mb-4 block w-full"

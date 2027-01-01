@@ -12,9 +12,11 @@
 
 body {
   color: rgb(var(--foreground-rgb));
-  background: linear-gradient(to bottom,
-      rgb(var(--background-start-rgb)),
-      rgb(var(--background-end-rgb)));
+  background: linear-gradient(
+    to bottom,
+    rgb(var(--background-start-rgb)),
+    rgb(var(--background-end-rgb))
+  );
   min-height: 100vh;
 }
 
@@ -29,5 +31,164 @@ body {
 
   .input-field {
     @apply bg-gray-700 border border-gray-600 rounded-md px-4 py-2 text-white focus:border-green-500 focus:ring-1 focus:ring-green-500 outline-none;
+  }
+}
+body .fieldbook {
+  background: #f5f2e6;
+  color: #193b31;
+  min-height: 100vh;
+  padding: 0 5%;
+}
+.fieldbook > main,
+.mast,
+.fieldbook footer {
+  max-width: 1160px;
+  margin: auto;
+}
+.mast,
+.mast nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.mast {
+  padding: 14px 0;
+  border-bottom: 1px solid #849483;
+}
+.mast a,
+.mast button,
+.field a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 5px;
+}
+.mast button {
+  display: none;
+}
+.mast nav {
+  font-size: 14px;
+  gap: 24px;
+}
+.mast b {
+  font-size: 21px;
+  letter-spacing: -1px;
+}
+.fieldbook a:hover {
+  text-decoration: underline;
+}
+.face,
+.notes {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 5%;
+  align-items: center;
+  padding: 44px 0;
+}
+.face svg {
+  width: 100%;
+  border-radius: 48% 48% 0 0;
+}
+.field small,
+.fieldbook footer {
+  font: bold 13px monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.field h1,
+.fieldbook main h1,
+.field h2 {
+  font: normal clamp(34px, 4vw, 54px)/1.05 Georgia;
+  letter-spacing: -0.055em;
+  margin: 16px 0;
+}
+.fieldbook .field h1 {
+  font-size: clamp(56px, 7.7vw, 106px);
+}
+.field h2 {
+  font-size: clamp(29px, 3vw, 40px);
+}
+.field p {
+  max-width: 46ch;
+  line-height: 1.62;
+  margin-bottom: 20px;
+}
+.field a {
+  font-weight: 600;
+  border-bottom: 1px solid;
+}
+.face a:first-of-type,
+.fieldbook .btn-primary,
+.fieldbook form button[type="submit"] {
+  padding: 14px 19px;
+  background: #214c37;
+  color: white;
+  border-radius: 4px;
+  margin-right: 16px;
+}
+.notes,
+.fieldbook footer {
+  border-top: 1px solid #849483;
+  padding: 34px 0;
+  align-items: start;
+}
+.fieldbook main :is(.bg-gray-800, .card) {
+  background: #e7eadc;
+  box-shadow: none;
+  border-color: #abb69e;
+}
+.fieldbook
+  main
+  :is(
+    .text-white,
+    .text-gray-300,
+    .text-gray-400,
+    .text-green-400,
+    .text-green-500,
+    .text-gray-200
+  ) {
+  color: #193b31;
+}
+.fieldbook main :is(input, textarea, select) {
+  background: #fffdf7;
+  color: #193b31;
+  border: 1px solid #8c9e88;
+  min-height: 46px;
+}
+.fieldbook main :is(input, textarea)::placeholder {
+  color: #566254;
+}
+@media (max-width: 860px) {
+  .mast button {
+    display: flex;
+  }
+  .mast nav {
+    display: none;
+    width: 100%;
+    gap: 4px 16px;
+  }
+  .mast nav[data-show="true"] {
+    display: flex;
+  }
+  .face,
+  .notes {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 28px 0;
+  }
+  .face svg {
+    max-height: 290px;
+    width: auto;
+    max-width: 100%;
+    margin: auto;
+  }
+  .face a {
+    font-size: 14px;
+  }
+  .face a:first-of-type {
+    padding: 12px;
+    margin-right: 8px;
   }
 }
