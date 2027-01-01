@@ -40,17 +40,17 @@ export default function QAPage() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div className="max-w-4xl mx-auto sm:px-6 lg:px-8 py-7 sm:py-12">
       <h1 className="text-3xl font-bold text-white mb-8">Ask a Question</h1>
 
-      <div className="bg-gray-800 rounded-lg shadow-xl p-6 mb-12">
+      <div className="bg-gray-800 rounded-lg p-4 sm:p-6 mb-9">
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label
               htmlFor="question"
-              className="block text-sm font-medium text-gray-300 mb-1"
+              className="block text-sm font-medium text-gray-300 mb-2"
             >
-              Your Question
+              Your question
             </label>
             <textarea
               id="question"
@@ -61,7 +61,10 @@ export default function QAPage() {
               className="block w-full rounded-md bg-gray-700 border-gray-600 text-white shadow-sm focus:border-green-500 focus:ring-green-500 focus:ring-opacity-50 transition-all duration-200"
             />
           </div>
-          <div className="flex justify-end">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="text-sm text-gray-400">
+              Questions are saved in this browser.
+            </p>
             <button
               type="submit"
               disabled={status === "loading" || !newQuestion.trim()}
@@ -100,7 +103,7 @@ export default function QAPage() {
       </div>
 
       {status === "success" && (
-        <div className="bg-green-900/50 border border-green-500 text-green-400 px-4 py-3 rounded-md flex items-center mb-8">
+        <div className="bg-green-100 border border-green-500 text-green-400 px-4 py-3 rounded-md flex items-center mb-8">
           <svg className="h-5 w-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
             <path
               fillRule="evenodd"
@@ -108,12 +111,12 @@ export default function QAPage() {
               clipRule="evenodd"
             />
           </svg>
-          Your question has been submitted successfully!
+          Question saved on this device.
         </div>
       )}
 
       {status === "error" && (
-        <div className="bg-red-900/50 border border-red-500 text-red-400 px-4 py-3 rounded-md flex items-center mb-8">
+        <div className="bg-red-50 border border-red-500 text-red-800 px-4 py-3 rounded-md flex items-center mb-8">
           <svg className="h-5 w-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
             <path
               fillRule="evenodd"
@@ -141,7 +144,7 @@ export default function QAPage() {
             >
               <div className="flex justify-between items-start">
                 <div>
-                  <p className="text-gray-100 text-lg font-medium">
+                  <p className="text-lg font-medium [overflow-wrap:anywhere]">
                     {q.question}
                   </p>
                   <time className="text-gray-400 text-sm mt-1 block">
@@ -151,7 +154,7 @@ export default function QAPage() {
               </div>
               {q.answer && (
                 <div className="mt-4 pt-4 border-t border-gray-700">
-                  <div className="bg-gray-700/50 rounded-lg p-4">
+                  <div className="bg-white/60 rounded-lg p-4">
                     <p className="text-gray-300">{q.answer}</p>
                     <time className="text-gray-400 text-sm mt-2 block">
                       Answered on{" "}

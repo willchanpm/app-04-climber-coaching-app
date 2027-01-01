@@ -51,26 +51,51 @@ body .fieldbook {
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 0 14px;
 }
 .mast {
   padding: 14px 0;
   border-bottom: 1px solid #849483;
 }
 .mast a,
-.mast button,
 .field a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   gap: 5px;
 }
-.mast button {
-  display: none;
-}
 .mast nav {
   font-size: 14px;
-  gap: 24px;
+  gap: 0 clamp(12px, 2vw, 26px);
+}
+.mast nav a {
+  justify-content: center;
+  min-width: 44px;
+  font-weight: 550;
+}
+.mast nav a[aria-current] {
+  text-decoration: underline;
+  text-underline-offset: 7px;
+  text-decoration-color: #ce5723;
+  text-decoration-thickness: 2px;
+}
+@media (max-width: 740px) {
+  .mast {
+    padding: 6px 0;
+  }
+  .mast nav {
+    width: 100%;
+  }
+}
+@media (max-width: 475px) {
+  .mast nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+  }
+  .mast > a {
+    margin: auto;
+  }
 }
 .mast b {
   font-size: 21px;
@@ -85,7 +110,6 @@ body .fieldbook {
   background: #214c37;
   color: white;
   border-radius: 4px;
-  margin-right: 16px;
 }
 .fieldbook footer {
   border-top: 1px solid #849483;
@@ -114,6 +138,16 @@ body .fieldbook {
   color: #193b31;
   border: 1px solid #8c9e88;
   min-height: 46px;
+}
+.fieldbook
+  main
+  :is(
+    textarea,
+    input:not([type="checkbox"], [type="radio"], [type="file"], [type="range"])
+  ) {
+  padding: 12px 14px;
+  line-height: 1.5;
+  font-size: 16px;
 }
 .fieldbook main :is(input, textarea)::placeholder {
   color: #566254;
@@ -251,17 +285,6 @@ body .fieldbook {
   font-weight: 650;
 }
 @media (max-width: 960px) {
-  .mast button {
-    display: flex;
-  }
-  .mast nav {
-    display: none;
-    width: 100%;
-    gap: 4px 16px;
-  }
-  .mast nav[data-show="true"] {
-    display: flex;
-  }
   .lesson,
   .coach {
     grid-template-columns: minmax(0, 1fr);

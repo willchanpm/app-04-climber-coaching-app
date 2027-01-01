@@ -1,17 +1,18 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const path = usePathname();
 
   const [year, setYear] = useState<number>();
   useEffect(() => setYear(new Date().getFullYear()), []);
 
   const navItems = [
     { href: "/blog", label: "Blog" },
-    { href: "/booking", label: "Book a Session" },
+    { href: "/booking", label: "Booking" },
     { href: "/qa", label: "Q&A" },
     { href: "/progress", label: "Progress" },
     { href: "/progress/journal", label: "Journal" },
@@ -24,18 +25,12 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <Link href="/">
           <b>△ Will Chan</b> / Climbing
         </Link>
-        <button
-          aria-expanded={isMobileMenuOpen}
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-        >
-          {isMobileMenuOpen ? "Close ×" : "Menu +"}
-        </button>
-        <nav data-show={isMobileMenuOpen}>
+        <nav aria-label="Main navigation">
           {navItems.map((n) => (
             <Link
               key={n.href}
               href={n.href}
-              onClick={() => setIsMobileMenuOpen(false)}
+              aria-current={path === n.href ? "page" : undefined}
             >
               {n.label}
             </Link>
