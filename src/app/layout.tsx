@@ -8,7 +8,7 @@ const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Will Chan Climbing Coach",
-  description: "Professional climbing coaching services by Will Chan",
+  description: "Professional climbing coaching in Brisbane with Will Chan",
   icons: {
     icon: "/favicon.png",
   },

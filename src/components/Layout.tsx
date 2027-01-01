@@ -43,7 +43,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         </nav>
       </header>
       <main>{children}</main>
-      <footer>© {year} Will Chan · London, UK</footer>
+      <footer>© {year} Will Chan · Brisbane, Australia</footer>
     </div>
   );
 }
