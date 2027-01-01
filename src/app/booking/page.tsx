@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { sessions } from "../sessions";
+import { useEffect, useState } from "react";
 import { addBookingRequest } from "@/lib/storage";
 
 export default function BookingPage() {
@@ -10,6 +11,14 @@ export default function BookingPage() {
     preferred_date: "",
     goals: "",
   });
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get("focus");
+    const session = sessions.find((s) => s.id === id);
+    if (session)
+      setFormData((prev) =>
+        prev.goals ? prev : { ...prev, goals: session.goal },
+      );
+  }, []);
   const [status, setStatus] = useState<
     "idle" | "loading" | "success" | "error"
   >("idle");

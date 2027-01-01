@@ -79,47 +79,6 @@ body .fieldbook {
 .fieldbook a:hover {
   text-decoration: underline;
 }
-.face,
-.notes {
-  display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: 5%;
-  align-items: center;
-  padding: 44px 0;
-}
-.face svg {
-  width: 100%;
-  border-radius: 48% 48% 0 0;
-}
-.field small,
-.fieldbook footer {
-  font: bold 13px monospace;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.field h1,
-.fieldbook main h1,
-.field h2 {
-  font: normal clamp(34px, 4vw, 54px)/1.05 Georgia;
-  letter-spacing: -0.055em;
-  margin: 16px 0;
-}
-.fieldbook .field h1 {
-  font-size: clamp(56px, 7.7vw, 106px);
-}
-.field h2 {
-  font-size: clamp(29px, 3vw, 40px);
-}
-.field p {
-  max-width: 46ch;
-  line-height: 1.62;
-  margin-bottom: 20px;
-}
-.field a {
-  font-weight: 600;
-  border-bottom: 1px solid;
-}
-.face a:first-of-type,
 .fieldbook .btn-primary,
 .fieldbook form button[type="submit"] {
   padding: 14px 19px;
@@ -128,7 +87,6 @@ body .fieldbook {
   border-radius: 4px;
   margin-right: 16px;
 }
-.notes,
 .fieldbook footer {
   border-top: 1px solid #849483;
   padding: 34px 0;
@@ -160,7 +118,138 @@ body .fieldbook {
 .fieldbook main :is(input, textarea)::placeholder {
   color: #566254;
 }
-@media (max-width: 860px) {
+.fieldbook main h1,
+.field h2 {
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+}
+.fieldbook main h1 {
+  font-size: clamp(34px, 4vw, 52px);
+  margin-bottom: 24px;
+}
+.field h2 {
+  font-size: clamp(24px, 2vw, 30px);
+}
+.lesson,
+.coach {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 6%;
+  padding: clamp(28px, 5vw, 72px) 0;
+}
+.field .location {
+  font-size: 15px;
+  font-weight: 550;
+  color: #406252;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.location:before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 100%;
+  background: #d75c28;
+}
+.fieldbook .lesson h1 {
+  font-size: clamp(42px, 5.1vw, 70px);
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+  margin: 18px 0 30px;
+  max-width: 14ch;
+  text-wrap: balance;
+}
+.focusChoices {
+  display: flex;
+  gap: 18px;
+  border-bottom: 1px solid #a6b19f;
+}
+.focusChoices button {
+  min-height: 48px;
+  font-size: 16px;
+  color: #516d60;
+  font-weight: 600;
+  padding-bottom: 6px;
+  border-bottom: 3px solid transparent;
+}
+.focusChoices button[aria-pressed="true"],
+.focusChoices button:hover {
+  color: #143d30;
+  border-color: #ce5723;
+}
+.exercise {
+  margin: 26px 0;
+  min-height: 9em;
+}
+.field p {
+  line-height: 1.58;
+  max-width: 47ch;
+}
+.field h2 + p {
+  margin-top: 12px;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+.actions a,
+.coach a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.actions a:first-child {
+  background: #193b31;
+  padding: 14px 20px;
+  gap: 18px;
+  border-radius: 5px;
+  color: #fff;
+  text-decoration: none;
+}
+.actions a:first-child:hover {
+  background: #325c4c;
+}
+.topo svg {
+  width: 100%;
+  display: block;
+}
+.topo figcaption {
+  background: #152f28;
+  color: #fffbe6;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 5% 20px;
+  font: 600 15px monospace;
+}
+.topo figcaption span {
+  color: #ffac82;
+}
+.coach {
+  border-block: 1px solid #849483;
+  margin-bottom: 40px;
+  padding: 36px 0;
+}
+.coach a {
+  margin-top: 10px;
+}
+.coach dl div {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 0;
+  gap: 12px;
+}
+.coach dl div + div {
+  border-top: 1px solid #cbd0bd;
+}
+.coach dd {
+  font-weight: 650;
+}
+@media (max-width: 960px) {
   .mast button {
     display: flex;
   }
@@ -172,23 +261,37 @@ body .fieldbook {
   .mast nav[data-show="true"] {
     display: flex;
   }
-  .face,
-  .notes {
-    grid-template-columns: 1fr;
-    gap: 24px;
-    padding: 28px 0;
+  .lesson,
+  .coach {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+    max-width: 620px;
+    margin-inline: auto;
   }
-  .face svg {
-    max-height: 290px;
-    width: auto;
-    max-width: 100%;
-    margin: auto;
+  .exercise {
+    min-height: 0;
+    margin: 22px 0;
   }
-  .face a {
+  .fieldbook .lesson h1 {
+    font-size: clamp(36px, 10vw, 56px);
+    margin: 14px 0 18px;
+  }
+  .focusChoices {
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .focusChoices button {
+    font-size: clamp(13px, 3.85vw, 16px);
+  }
+  .actions {
+    gap: 8px 14px;
     font-size: 14px;
   }
-  .face a:first-of-type {
-    padding: 12px;
-    margin-right: 8px;
+  .actions a:first-child {
+    padding: 14px;
+    gap: 8px;
+  }
+  .coach {
+    margin-bottom: 32px;
   }
 }
