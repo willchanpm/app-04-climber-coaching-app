@@ -1,19 +1,22 @@
 import Link from "next/link";
 import { format } from "date-fns";
-import { BlogPost } from "@/types";
+import type { BlogPost } from "@/types";
+import BlogContent from "./BlogContent";
+import styles from "../app/blog/blog.module.css";
 
 export default function BlogCard({ post }: { post: BlogPost }) {
   return (
-    <article className="card group">
-      <Link href={`/blog/${post.id}`}>
-        <h2 className="text-xl font-semibold text-white mb-2 group-hover:text-green-500 transition-colors duration-200">
-          {post.title}
-        </h2>
-        <time className="text-sm text-gray-400 block mb-3">
-          {format(new Date(post.created_at), "MMMM d, yyyy")}
+    <li>
+      <Link href={`/blog/${post.id}`} className={styles.entry}>
+        <time dateTime={post.created_at}>
+          {format(new Date(post.created_at), "d MMM yyyy")}
         </time>
-        <div className="text-gray-300 line-clamp-3">{post.content}</div>
+        <div>
+          <h2>{post.title}</h2>
+          <BlogContent post={post} preview />
+        </div>
+        <span aria-hidden="true">→</span>
       </Link>
-    </article>
+    </li>
   );
 }

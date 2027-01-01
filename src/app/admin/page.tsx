@@ -1,5 +1,6 @@
 "use client";
 
+import BlogContent from "@/components/BlogContent";
 import { useState, useEffect } from "react";
 import { BlogPost, BookingRequest, Question } from "@/types";
 import { format } from "date-fns";
@@ -13,7 +14,7 @@ import {
 
 export default function AdminPage() {
   const [activeTab, setActiveTab] = useState<"blog" | "bookings" | "qa">(
-    "blog"
+    "blog",
   );
   const [blogPosts, setBlogPosts] = useState<BlogPost[]>([]);
   const [bookings, setBookings] = useState<BookingRequest[]>([]);
@@ -177,7 +178,7 @@ export default function AdminPage() {
                 <time className="text-sm text-gray-400 block mt-1">
                   {format(new Date(post.created_at), "MMMM d, yyyy")}
                 </time>
-                <div className="mt-4 text-gray-300">{post.content}</div>
+                <BlogContent post={post} preview />
               </div>
             ))}
           </div>

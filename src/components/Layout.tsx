@@ -30,7 +30,12 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <Link
               key={n.href}
               href={n.href}
-              aria-current={path === n.href ? "page" : undefined}
+              aria-current={
+                path === n.href ||
+                (n.href === "/blog" && path?.startsWith("/blog/"))
+                  ? "page"
+                  : undefined
+              }
             >
               {n.label}
             </Link>
