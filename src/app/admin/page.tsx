@@ -2,22 +2,18 @@
 
 import BlogContent from "@/components/BlogContent";
 import { useState, useEffect } from "react";
-import { BlogPost, BookingRequest, Question } from "@/types";
+import { BlogPost, Question } from "@/types";
 import { format } from "date-fns";
 import {
   getBlogPosts,
   addBlogPost,
-  getBookingRequests,
   getQuestions,
   updateQuestionAnswer,
 } from "@/lib/storage";
 
 export default function AdminPage() {
-  const [activeTab, setActiveTab] = useState<"blog" | "bookings" | "qa">(
-    "blog",
-  );
+  const [activeTab, setActiveTab] = useState<"blog" | "qa">("blog");
   const [blogPosts, setBlogPosts] = useState<BlogPost[]>([]);
-  const [bookings, setBookings] = useState<BookingRequest[]>([]);
   const [questions, setQuestions] = useState<Question[]>([]);
   const [newBlogPost, setNewBlogPost] = useState({ title: "", content: "" });
   const [newAnswer, setNewAnswer] = useState<{ [key: string]: string }>({});
@@ -35,9 +31,6 @@ export default function AdminPage() {
       switch (activeTab) {
         case "blog":
           setBlogPosts(getBlogPosts());
-          break;
-        case "bookings":
-          setBookings(getBookingRequests());
           break;
         case "qa":
           setQuestions(getQuestions());
@@ -95,16 +88,6 @@ export default function AdminPage() {
             } whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm`}
           >
             Blog Posts
-          </button>
-          <button
-            onClick={() => setActiveTab("bookings")}
-            className={`${
-              activeTab === "bookings"
-                ? "border-green-500 text-green-500"
-                : "border-transparent text-gray-400 hover:text-gray-300 hover:border-gray-300"
-            } whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm`}
-          >
-            Booking Requests
           </button>
           <button
             onClick={() => setActiveTab("qa")}
@@ -182,33 +165,6 @@ export default function AdminPage() {
               </div>
             ))}
           </div>
-        </div>
-      )}
-
-      {activeTab === "bookings" && (
-        <div className="space-y-6 mt-8">
-          <h2 className="text-xl font-semibold text-white">Booking Requests</h2>
-          {bookings.map((booking) => (
-            <div key={booking.id} className="card">
-              <div className="flex justify-between items-start">
-                <div>
-                  <h3 className="text-lg font-medium text-white">
-                    {booking.name}
-                  </h3>
-                  <p className="text-gray-300">{booking.email}</p>
-                  <p className="text-gray-300">
-                    Preferred Date:{" "}
-                    {format(new Date(booking.preferred_date), "MMMM d, yyyy")}
-                  </p>
-                  <p className="text-gray-300">Status: {booking.status}</p>
-                </div>
-              </div>
-              <div className="mt-4">
-                <h4 className="text-sm font-medium text-gray-300">Goals:</h4>
-                <p className="mt-1 text-gray-300">{booking.goals}</p>
-              </div>
-            </div>
-          ))}
         </div>
       )}
 

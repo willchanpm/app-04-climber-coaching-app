@@ -9,7 +9,7 @@ A Next.js application for rock climbing coaching, featuring blog posts, session 
 - Q&A section for climbing-related questions
 - Progress tracking for logged climbs
 - Redpoint Journal for tracking climbing projects and sessions
-- Admin dashboard for managing content and requests
+- Admin dashboard for managing blog posts and questions
 
 ## Tech Stack
 
@@ -73,7 +73,7 @@ The app is ready to be deployed on Vercel. Simply connect your GitHub repository
 3. **Q&A**: Ask questions and view answers from the coach
 4. **Progress**: Track your overall climbing progress
 5. **Journal**: Log and track specific climbing projects
-6. **Admin**: Access the admin dashboard at `/admin` to manage content and requests
+6. **Admin**: Access the admin dashboard at `/admin` to manage blog posts and questions
 
 ## Contributing
 
@@ -82,3 +82,17 @@ The app is ready to be deployed on Vercel. Simply connect your GitHub repository
 3. Commit your changes
 4. Push to the branch
 5. Create a new Pull Request
+
+## Coaching requests
+
+Set server-only environment variables in the target Vercel environment, then redeploy.
+
+- `RESEND_API_KEY` — sending-only key restricted to your verified domain. Mark it sensitive.
+- `BOOKING_FROM_EMAIL` — bare email address on that domain.
+- `BOOKING_TO_EMAIL` — private inbox for the coach.
+
+Leave these unset to disable submissions. For preview testing use a controlled recipient and submit only addresses you own. The route sends a Resend batch with a replyable coach notification and a separate acknowledgement. Acceptance does not guarantee delivery or reserve a slot. Check delivery in Resend. No bookings are written to app storage.
+
+Identical batches use the same idempotency key for Resend’s 24-hour window. The honeypot and per-instance cooldown are basic safeguards. For public traffic, also rate limit POST /api/booking at the edge.
+
+Run offline tests with Node 22.17+ using `node --experimental-strip-types --test tests/booking.mjs`.

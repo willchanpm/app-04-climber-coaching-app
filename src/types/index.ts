@@ -5,16 +5,6 @@ export interface BlogPost {
   created_at: string;
 }
 
-export interface BookingRequest {
-  id: string;
-  name: string;
-  email: string;
-  preferred_date: string;
-  goals: string;
-  status: 'pending' | 'confirmed' | 'cancelled';
-  created_at: string;
-}
-
 export interface Question {
   id: string;
   question: string;

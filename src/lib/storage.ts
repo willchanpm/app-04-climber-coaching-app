@@ -1,4 +1,4 @@
-import { BlogPost, BookingRequest, Question, ClimbLog, Climb, ClimbSession } from '@/types';
+import { BlogPost, Question, ClimbLog, Climb, ClimbSession } from '@/types';
 
 // Helper function to generate unique IDs
 const generateId = () => Math.random().toString(36).substr(2, 9);
@@ -6,7 +6,6 @@ const generateId = () => Math.random().toString(36).substr(2, 9);
 // Local storage keys
 const STORAGE_KEYS = {
   BLOG_POSTS: 'climber_coach_blog_posts',
-  BOOKING_REQUESTS: 'climber_coach_booking_requests',
   QUESTIONS: 'climber_coach_questions',
   CLIMB_LOGS: 'climber_coach_climb_logs',
 };
@@ -304,20 +303,6 @@ export const addBlogPost = (post: Omit<BlogPost, 'id' | 'created_at'>): BlogPost
   };
   setData(STORAGE_KEYS.BLOG_POSTS, [...posts, newPost]);
   return newPost;
-};
-
-// Booking Requests
-export const getBookingRequests = (): BookingRequest[] => getData(STORAGE_KEYS.BOOKING_REQUESTS);
-export const addBookingRequest = (request: Omit<BookingRequest, 'id' | 'created_at' | 'status'>): BookingRequest => {
-  const requests = getBookingRequests();
-  const newRequest: BookingRequest = {
-    ...request,
-    id: generateId(),
-    created_at: new Date().toISOString(),
-    status: 'pending',
-  };
-  setData(STORAGE_KEYS.BOOKING_REQUESTS, [...requests, newRequest]);
-  return newRequest;
 };
 
 // Questions
