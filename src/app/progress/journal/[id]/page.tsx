@@ -51,7 +51,8 @@ export default function ClimbDetailPage() {
       <h1 className="text-3xl font-bold text-white mb-4">{climb.name}</h1>
       <p className="text-gray-400 mb-4">Grade: {climb.grade}</p>
       <p className="text-gray-400 mb-8">
-        Status: {sessions[sessions.length - 1]?.status || "in progress"}
+        Status:{" "}
+        {sessions[sessions.length - 1]?.status || climb.status || "in progress"}
       </p>
       <SessionForm climbId={id} onAddSession={handleAddSession} />
       <div className="mt-8">
@@ -63,7 +64,17 @@ export default function ClimbDetailPage() {
             <div key={session.id} className="mb-4 p-4 bg-gray-800 rounded-lg">
               <p className="text-gray-300">{session.notes}</p>
               <p className="text-gray-500 text-sm">
-                {session.date} - {session.status}
+                <time dateTime={session.date}>
+                  {session.date
+                    ? new Date(session.date).toLocaleDateString("en-AU", {
+                        day: "numeric",
+                        month: "short",
+                        year: "numeric",
+                        timeZone: "Australia/Brisbane",
+                      })
+                    : "No date"}
+                </time>{" "}
+                · {session.status}
               </p>
             </div>
           ))

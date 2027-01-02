@@ -323,3 +323,44 @@ body .fieldbook {
     margin-bottom: 32px;
   }
 }
+
+.climb-status {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 16px;
+  max-width: 400px;
+}
+.climb-status button {
+  flex: 1;
+  min-height: 46px;
+  color: #193b31;
+  background: #fffdf7;
+  border: 1px solid #8c9e88;
+  border-radius: 6px;
+  font-weight: 600;
+}
+.climb-status button[aria-pressed="true"] {
+  color: white;
+  background: #193b31;
+}
+.climb-status button:focus-visible {
+  outline: 2px solid #bd4f16;
+  outline-offset: 2px;
+}
+
+.session-entry {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 0 12px;
+}
+.session-entry textarea,
+.session-entry button[type="submit"] {
+  grid-column: 1/-1;
+}
+.session-entry .climb-status {
+  max-width: none;
+}
+.session-entry input {
+  width: 100%;
+  min-width: 0;
+}

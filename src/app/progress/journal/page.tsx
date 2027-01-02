@@ -69,15 +69,18 @@ export default function JournalPage() {
           className="input-field mb-4 block w-full"
           rows={3}
         />
-        <select
-          aria-label="Climb status"
-          value={form.status}
-          onChange={(e) => setForm({ ...form, status: e.target.value })}
-          className="input-field mb-4 block w-full"
-        >
-          <option value="in progress">In Progress</option>
-          <option value="sent">Sent</option>
-        </select>
+        <div className="climb-status" role="group" aria-label="Climb status">
+          {(["in progress", "sent"] as const).map((status) => (
+            <button
+              type="button"
+              key={status}
+              aria-pressed={form.status === status}
+              onClick={() => setForm({ ...form, status })}
+            >
+              {status === "sent" ? "Sent" : "In progress"}
+            </button>
+          ))}
+        </div>
         <button type="submit" className="btn-primary">
           Add Climb
         </button>

@@ -23,6 +23,7 @@ export interface ClimbLog {
 }
 
 export interface Climb {
+  status?: ClimbSession["status"];
   id: string;
   name: string;
   grade: string;

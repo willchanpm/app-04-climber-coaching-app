@@ -17,7 +17,9 @@ export default function SessionForm({
   }>({
     notes: "",
     status: "in progress",
-    date: new Date().toISOString().split("T")[0],
+    date: new Date().toLocaleDateString("sv-SE", {
+      timeZone: "Australia/Brisbane",
+    }),
   });
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -26,31 +28,36 @@ export default function SessionForm({
     setForm({
       notes: "",
       status: "in progress",
-      date: new Date().toISOString().split("T")[0],
+      date: new Date().toLocaleDateString("sv-SE", {
+        timeZone: "Australia/Brisbane",
+      }),
     });
   };
 
   return (
-    <form onSubmit={handleSubmit} className="mb-8">
+    <form onSubmit={handleSubmit} className="mb-8 session-entry">
       <textarea
         placeholder="Notes"
         value={form.notes}
         onChange={(e) => setForm({ ...form, notes: e.target.value })}
         className="input-field mb-4"
       />
-      <select
-        aria-label="Climb status"
-        value={form.status}
-        onChange={(e) =>
-          setForm({ ...form, status: e.target.value as "in progress" | "sent" })
-        }
-        className="input-field mb-4"
-      >
-        <option value="in progress">In Progress</option>
-        <option value="sent">Sent</option>
-      </select>
+      <div className="climb-status" role="group" aria-label="Climb status">
+        {(["in progress", "sent"] as const).map((status) => (
+          <button
+            type="button"
+            key={status}
+            aria-pressed={form.status === status}
+            onClick={() => setForm({ ...form, status })}
+          >
+            {status === "sent" ? "Sent" : "In progress"}
+          </button>
+        ))}
+      </div>
       <input
         type="date"
+        required
+        aria-label="Session date"
         value={form.date}
         onChange={(e) => setForm({ ...form, date: e.target.value })}
         className="input-field mb-4"
